@@ -84,7 +84,7 @@ type FlightTelemetry struct {
 type Pagination struct {
 	CurrentPage int `json:"current_page"` // Current page number of results.
 	MaxPerPage  int `json:"max_per_page"` // Maximum number of entries per page, could be less for final page.
-	TotalPages  int `json:"total_page"`   // Total pages of results.
+	TotalPages  int `json:"total_pages"`  // Total number of pages.
 }
 
 // HasNext returns true if there are more pages to fetch.
@@ -95,7 +95,7 @@ func (p *Pagination) HasNext() bool {
 		return true
 	}
 
-	return p.TotalPages != p.CurrentPage
+	return p.TotalPages > p.CurrentPage
 }
 
 // Skydio API token.
