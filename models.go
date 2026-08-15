@@ -11,7 +11,7 @@ import (
 	"github.com/google/uuid"
 )
 
-//go:generate enumer -type=AttachmentType -transform=snake-upper -trimprefix=AttachmentType -json
+//go:generate go tool enumer -type=AttachmentType -transform=snake-upper -trimprefix=AttachmentType -json
 type AttachmentType byte
 
 const (
@@ -22,7 +22,7 @@ const (
 
 // Location of the attachment on the vehicle.
 //
-//go:generate enumer -type=MountPoint -transform=snake-upper -trimprefix=MountPoint -json
+//go:generate go tool enumer -type=MountPoint -transform=snake-upper -trimprefix=MountPoint -json
 type MountPoint byte
 
 const (
@@ -36,7 +36,7 @@ type Attachment struct {
 	Serial         string `json:"attachment_serial"`
 	AttachmentType *AttachmentType
 	MountPoint     string  `json:"mount_point"`    // Location of the attachment on the vehicle.
-	Name           *string `json:"name"`           //The display name for the attachment. Defaults to attachment serial.
+	Name           *string `json:"name"`           // The display name for the attachment. Defaults to attachment serial.
 	VehicleSerial  *string `json:"vehicle_serial"` // Serial of the vehicle linked to this attachment.
 }
 
@@ -114,7 +114,7 @@ type BatteryStatus struct {
 
 // Type of dock used.
 //
-//go:generate enumer -type=DockType -transform=snake-upper -trimprefix=DockType -json
+//go:generate go tool enumer -type=DockType -transform=snake-upper -trimprefix=DockType -json
 type DockType byte
 
 const (
@@ -131,7 +131,7 @@ type Dock struct {
 
 // Type of flight.
 //
-//go:generate enumer -type=FlightStatus -transform=snake-upper -trimprefix=FlightStatus -json
+//go:generate go tool enumer -type=FlightStatus -transform=snake-upper -trimprefix=FlightStatus -json
 type FlightStatus byte
 
 const (
@@ -142,7 +142,7 @@ const (
 	FlightStatusRest
 )
 
-//go:generate enumer -type=MissionState -transform=snake-upper -trimprefix=MissionState -json
+//go:generate go tool enumer -type=MissionState -transform=snake-upper -trimprefix=MissionState -json
 type MissionState byte
 
 const (
@@ -163,7 +163,7 @@ type MissionStatus struct {
 	NextScheduledMission *Mission `json:"next_scheduled_mission"`
 }
 
-//go:generate enumer -type=RemoteStreamState -transform=snake-lower -trimprefix=RemoteStreamState -json
+//go:generate go tool enumer -type=RemoteStreamState -transform=snake -trimprefix=RemoteStreamState -json
 type RemoteStreamState byte
 
 const (
@@ -181,20 +181,22 @@ type UploadStatus struct {
 	Uploading     bool `json:"uploading"`
 }
 
-type VehicleClass string
+//go:generate go tool enumer -type=VehicleClass -trimprefix=VehicleClass -linecomment -json
+type VehicleClass byte
 
 const (
-	VehicleClassSkydioR1  VehicleClass = "Skydio R1"
-	VehicleClassSkydio2   VehicleClass = "Skydio R2"
-	VehicleClassSkydioX2  VehicleClass = "Skydio X2"
-	VehicleClassSkydioX10 VehicleClass = "Skydio X10"
+	VehicleClassR1  VehicleClass = iota // Skydio R1
+	VehicleClass2                       // Skydio 2
+	VehicleClassX2                      // Skydio X2
+	VehicleClassX10                     // Skydio X10
+	VehicleClassR10                     // Skydio R10
 )
 
 // Skydio vehicle type.
 //
 // deprecated.
 //
-//go:generate enumer -type=VehicleType -transform=title -trimprefix=VehicleType -json
+//go:generate go tool enumer -type=VehicleType -transform=title -trimprefix=VehicleType -json
 type VehicleType byte
 
 const (
@@ -202,6 +204,7 @@ const (
 	VehicleTypeR3
 	VehicleTypeE1
 	VehicleTypeX10
+	VehicleTypeR10
 )
 
 type Vehicle struct {
@@ -222,7 +225,7 @@ type Vehicle struct {
 
 // Type of Alert that was triggered.
 //
-//go:generate enumer -type=AlertType -transform=snake-upper -trimprefix=AlertType -json
+//go:generate go tool enumer -type=AlertType -transform=snake-upper -trimprefix=AlertType -json
 type AlertType byte
 
 const (
@@ -298,7 +301,7 @@ type User struct {
 	ID               string           `json:"user_id"`
 }
 
-//go:generate enumer -type=FileType -transform=title-lower -trimprefix=FileType -json
+//go:generate go tool enumer -type=FileType -transform=title-lower -trimprefix=FileType -json
 type FileType byte
 
 const (
@@ -427,7 +430,7 @@ const (
 	RecordingModePhotoDefault        RecordingMode = "PHOTO_Default"
 )
 
-//go:generate enumer -type=HeightBehavior -transform=snake-upper -trimprefix=HeightBehavior -json
+//go:generate go tool enumer -type=HeightBehavior -transform=snake-upper -trimprefix=HeightBehavior -json
 type HeightBehavior byte
 
 const (
@@ -435,14 +438,14 @@ const (
 	HeightBehaviorRelative                       // Return height is measured in feet relative to the last waypoint.
 )
 
-//go:generate enumer -type=MissionCompletedReturnType -transform=snake-upper -trimprefix=MissionCompletedReturnType -json
+//go:generate go tool enumer -type=MissionCompletedReturnType -transform=snake-upper -trimprefix=MissionCompletedReturnType -json
 type MissionCompletedReturnType byte
 
 const (
 	MissionCompletedReturnTypeDefault MissionCompletedReturnType = iota
 )
 
-//go:generate enumer -type=MissionInterruptedReturnType -transform=snake-upper -trimprefix=MissionInterruptedReturnType -json
+//go:generate go tool enumer -type=MissionInterruptedReturnType -transform=snake-upper -trimprefix=MissionInterruptedReturnType -json
 type MissionInterruptedReturnType byte
 
 const (
@@ -459,7 +462,7 @@ type ReturnSettings struct {
 	Speed                         *int                          `json:"speed"`                             // Speed in m/s. 1 to 14 Defaults to 2.
 }
 
-//go:generate enumer -type=RecordAction -transform=snake-upper -trimprefix=RecordAction -json
+//go:generate go tool enumer -type=RecordAction -transform=snake-upper -trimprefix=RecordAction -json
 type RecordAction byte
 
 const (
@@ -473,7 +476,7 @@ type Orientation struct {
 	HeadingDegrees     float32 `json:"heading_degrees"`
 }
 
-//go:generate enumer -type=ReferenceFrame -transform=snake-upper -trimprefix=ReferenceFrame -json
+//go:generate go tool enumer -type=ReferenceFrame -transform=snake-upper -trimprefix=ReferenceFrame -json
 type ReferenceFrame byte
 
 const (
@@ -509,7 +512,7 @@ type IncidentDetails struct {
 	Piority    *string `json:"priority"`    // The priority of the incident. Ex. P0, P1, P2.
 }
 
-//go:generate enumer -type=MarkerType -transform=snake-upper -trimprefix=MarkerType -json
+//go:generate go tool enumer -type=MarkerType -transform=snake-upper -trimprefix=MarkerType -json
 type MarkerType byte
 
 const (

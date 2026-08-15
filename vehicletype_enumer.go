@@ -8,11 +8,11 @@ import (
 	"strings"
 )
 
-const _VehicleTypeName = "R1R3E1X10"
+const _VehicleTypeName = "R1R3E1X10R10"
 
-var _VehicleTypeIndex = [...]uint8{0, 2, 4, 6, 9}
+var _VehicleTypeIndex = [...]uint8{0, 2, 4, 6, 9, 12}
 
-const _VehicleTypeLowerName = "r1r3e1x10"
+const _VehicleTypeLowerName = "r1r3e1x10r10"
 
 func (i VehicleType) String() string {
 	if i >= VehicleType(len(_VehicleTypeIndex)-1) {
@@ -29,19 +29,22 @@ func _VehicleTypeNoOp() {
 	_ = x[VehicleTypeR3-(1)]
 	_ = x[VehicleTypeE1-(2)]
 	_ = x[VehicleTypeX10-(3)]
+	_ = x[VehicleTypeR10-(4)]
 }
 
-var _VehicleTypeValues = []VehicleType{VehicleTypeR1, VehicleTypeR3, VehicleTypeE1, VehicleTypeX10}
+var _VehicleTypeValues = []VehicleType{VehicleTypeR1, VehicleTypeR3, VehicleTypeE1, VehicleTypeX10, VehicleTypeR10}
 
 var _VehicleTypeNameToValueMap = map[string]VehicleType{
-	_VehicleTypeName[0:2]:      VehicleTypeR1,
-	_VehicleTypeLowerName[0:2]: VehicleTypeR1,
-	_VehicleTypeName[2:4]:      VehicleTypeR3,
-	_VehicleTypeLowerName[2:4]: VehicleTypeR3,
-	_VehicleTypeName[4:6]:      VehicleTypeE1,
-	_VehicleTypeLowerName[4:6]: VehicleTypeE1,
-	_VehicleTypeName[6:9]:      VehicleTypeX10,
-	_VehicleTypeLowerName[6:9]: VehicleTypeX10,
+	_VehicleTypeName[0:2]:       VehicleTypeR1,
+	_VehicleTypeLowerName[0:2]:  VehicleTypeR1,
+	_VehicleTypeName[2:4]:       VehicleTypeR3,
+	_VehicleTypeLowerName[2:4]:  VehicleTypeR3,
+	_VehicleTypeName[4:6]:       VehicleTypeE1,
+	_VehicleTypeLowerName[4:6]:  VehicleTypeE1,
+	_VehicleTypeName[6:9]:       VehicleTypeX10,
+	_VehicleTypeLowerName[6:9]:  VehicleTypeX10,
+	_VehicleTypeName[9:12]:      VehicleTypeR10,
+	_VehicleTypeLowerName[9:12]: VehicleTypeR10,
 }
 
 var _VehicleTypeNames = []string{
@@ -49,6 +52,7 @@ var _VehicleTypeNames = []string{
 	_VehicleTypeName[2:4],
 	_VehicleTypeName[4:6],
 	_VehicleTypeName[6:9],
+	_VehicleTypeName[9:12],
 }
 
 // VehicleTypeString retrieves an enum value from the enum constants string name.
