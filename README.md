@@ -18,7 +18,7 @@ First initialize a Skydio API client. This will allow you to interface with
 the API in an easy manner.
 
 ```go
-import "github.com/justinsimmons/go-coinbase"
+import "github.com/justinsimmons/go-skydio"
 
 func main() {
     token := "super secret API token"

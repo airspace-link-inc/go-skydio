@@ -7,7 +7,7 @@ package skydio
 
 // Error codes returned from the Skydio Cloud API.
 //
-//go:generate enumer -type=ErrorCode -transform=snake-upper -trimprefix=ErrorCode
+//go:generate go tool enumer -type=ErrorCode -transform=snake-upper -trimprefix=ErrorCode
 type ErrorCode int
 
 const (
